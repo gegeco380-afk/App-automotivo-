@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Mecânicos Brasil - Conecte sua oficina</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e6e9f0 0%, #d1d9e6 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container principal estilo app */
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            backdrop-filter: blur(0px);
+            transition: all 0.2s ease;
+        }
+
+        /* Header */
+        .app-header {
+            background: #0b2b26;
+            padding: 1.5rem 1.8rem;
+            color: white;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .app-header h1 span {
+            background: #f4a261;
+            font-size: 1.3rem;
+            padding: 4px 12px;
+            border-radius: 50px;
+            color: #1e2f2b;
+        }
+
+        .sub {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 8px;
+        }
+
+        /* conteúdo */
+        .content {
+            padding: 1.8rem;
+        }
+
+        /* card da oficina (solicitante) */
+        .oficina-card {
+            background: #fef9e6;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid #e76f51;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+        }
+
+        .oficina-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.35rem;
+            color: #2d3e3a;
+            margin-bottom: 12px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #3d5a5b;
+            font-size: 0.85rem;
+        }
+
+        input, select {
+            padding: 12px 14px;
+            border-radius: 60px;
+            border: 1px solid #cddce6;
+            background: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #e76f51;
+            box-shadow: 0 0 0 2px rgba(231,111,81,0.2);
+        }
+
+        .btn {
+            background: #e76f51;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn-secondary {
+            background: #2a9d8f;
+        }
+
+        .btn-secondary:hover {
+            background: #21867a;
+        }
+
+        .btn:hover {
+            background: #d85c3d;
+            transform: scale(0.98);
+        }
+
+        /* filtros e lista de mecânicos */
+        .filtros-area {
+            background: #f1f5f9;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .filtros-area h4 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: #2c4a4a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filtro-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .filtro-row .input-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .mecanicos-list {
+            margin-top: 25px;
+        }
+
+        .mecanicos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .mecanicos-header h3 {
+            font-size: 1.3rem;
+            color: #1e3a3a;
+        }
+
+        .contagem {
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .cards-mecanicos {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 460px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .mecanico-item {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid #e9edf2;
+            transition: 0.1s linear;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .mecanico-info {
+            flex: 3;
+        }
+
+        .mecanico-nome {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0f2b28;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-estado {
+            background: #e9ecef;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 40px;
+            font-weight: normal;
+            color: #2b5e5e;
+        }
+
+        .especialidade {
+            font-size: 0.8rem;
+            color: #5f7f7e;
+            margin-top: 6px;
+        }
+
+        .contato {
+            font-size: 0.75rem;
+            font-family: monospace;
+            color: #2a9d8f;
+            margin-top: 5px;
+        }
+
+        .btn-contato {
+            background: #2a9d8f;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .btn-contato:hover {
+            background: #21867a;
+        }
+
+        .sem-resultados {
+            background: #f8f9fa;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 1.5rem;
+            color: #6c757d;
+        }
+
+        footer {
+            background: #f7f7f7;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.7rem;
+            color: #6b7b7b;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 500px) {
+            .content {
+                padding: 1.2rem;
+            }
+            .mecanico-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn-contato {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="app-header">
+        <h1>🔧 MECÂNICOS BR <span>APP</span></h1>
+        <div class="sub">Conectando sua oficina a profissionais do Brasil inteiro 🇧🇷</div>
+    </div>
+
+    <div class="content">
+        <!-- Card da oficina que está solicitando / se cadastrando -->
+        <div class="oficina-card">
+            <h3>🏪 Minha Oficina</h3>
+            <div class="input-group">
+                <label>📛 Nome da oficina (solicitante)</label>
+                <input type="text" id="oficinaNome" placeholder="Ex: Auto Mecânica Estrela" value="Oficina Central Brasil">
+            </div>
+            <div class="input-group">
+                <label>📍 Cidade / Estado (opcional, aparece na busca)</label>
+                <input type="text" id="oficinaLocal" placeholder="São Paulo - SP" value="Rio de Janeiro - RJ">
+            </div>
+            <button id="simularBuscarBtn" class="btn">🔍 Buscar Mecânicos parceiros</button>
+            <small style="display: block; margin-top: 12px; color: #5f7e7b;">🔧 Ao buscar, o sistema lista mecânicos de todo o Brasil, podendo filtrar por estado especialidade.</small>
+        </div>
+
+        <!-- Área de filtros dinâmicos -->
+        <div class="filtros-area">
+            <h4>⚙️ Filtrar profissionais</h4>
+            <div class="filtro-row">
+                <div class="input-group" style="flex: 1;">
+                    <label>Estado (sigla)</label>
+                    <select id="filtroEstado">
+                        <option value="">Todos os estados</option>
+                        <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option>
+                        <option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option>
+                        <option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                        <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option>
+                        <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option>
+                        <option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                        <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                    </select>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>Especialidade</label>
+                    <input type="text" id="filtroEspecialidade" placeholder="Ex: Injeção, Suspensão, Motor" value="">
+                </div>
+                <button id="aplicarFiltroBtn" class="btn-secondary" style="width: auto; padding: 12px 18px;">Filtrar</button>
+            </div>
+        </div>
+
+        <!-- Lista de mecânicos -->
+        <div class="mecanicos-list">
+            <div class="mecanicos-header">
+                <h3>👨‍🔧 Mecânicos cadastrados no Brasil</h3>
+                <span class="contagem" id="contagemMecanicos">0 profissionais</span>
+            </div>
+            <div id="listaMecanicosContainer" class="cards-mecanicos">
+                <!-- JS carrega aqui os cards -->
+                <div class="sem-resultados">Carregando base de mecânicos...</div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        📢 Plataforma exclusiva para mecânicos do Brasil • Conecte sua oficina com profissionais qualificados de norte a sul
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // DADOS SINTÉTICOS: Representa mecânicos de TODOS os estados do Brasil
+    // como se fosse um cadastro nacional. Usei dados variados.
+    // --------------------------------------------------------------
+    const mecanicosDatabase = [
+        { id: 1, nome: "Carlos Mecânica Rápida", estado: "SP", cidade: "São Paulo", especialidade: "Motor e Injeção Eletrônica", telefone: "(11) 98765-4321", whatsapp: "11987654321" },
+        { id: 2, nome: "Oficina do Beto", estado: "RJ", cidade: "Rio de Janeiro", especialidade: "Suspensão e Freios", telefone: "(21) 99876-5432", whatsapp: "21998765432" },
+        { id: 3, nome: "Auto Elétrica Sul", estado: "RS", cidade: "Porto Alegre", especialidade: "Elétrica e Ar condicionado", telefone: "(51) 97654-3210", whatsapp: "51976543210" },
+        { id: 4, nome: "Mecânica Diesel Minas", estado: "MG", cidade: "Belo Horizonte", especialidade: "Motores Diesel e Caminhões", telefone: "(31) 98745-1236", whatsapp: "31987451236" },
+        { id: 5, nome: "Oficina Central Goiás", estado: "GO", cidade: "Goiânia", especialidade: "Câmbio e Diferencial", telefone: "(62) 98654-7788", whatsapp: "62986547788" },
+        { id: 6, nome: "Mecânica Baiana", estado: "BA", cidade: "Salvador", especialidade: "Suspensão e Alinhamento", telefone: "(71) 98844-3322", whatsapp: "71988443322" },
+        { id: 7, nome: "Norte Mecânicas", estado: "AM", cidade: "Manaus", especialidade: "Motor geral", telefone: "(92) 98234-5678", whatsapp: "92982345678" },
+        { id: 8, nome: "Oficina do Paraná", estado: "PR", cidade: "Curitiba", especialidade: "Injeção Eletrônica", telefone: "(41) 99653-2111", whatsapp: "41996532111" },
+        { id: 9, nome: "Oficina Mecânica CE", estado: "CE", cidade: "Fortaleza", especialidade: "Freios ABS e manutenção", telefone: "(85) 99877-6655", whatsapp: "85998776655" },
+        { id: 10, nome: "Mecânica Nordestina", estado: "PE", cidade: "Recife", especialidade: "Arrefecimento e motor", telefone: "(81) 98744-1230", whatsapp: "81987441230" },
+        { id: 11, nome: "Auto Peças e Mecânica DF", estado: "DF", cidade: "Brasília", especialidade: "Diagnóstico computadorizado", telefone: "(61) 99988-7766", whatsapp: "61999887766" },
+        { id: 12, nome: "Mecânica Pará", estado: "PA", cidade: "Belém", especialidade: "Troca de óleo e preventiva", telefone: "(91) 98432-1987", whatsapp: "91984321987" },
+        { id: 13, nome: "Oficina Santa Catarina", estado: "SC", cidade: "Florianópolis", especialidade: "Elétrica embarcada", telefone: "(48) 99654-3210", whatsapp: "48996543210" },
+        { id: 14, nome: "Mecânica Mato Grosso", estado: "MT", cidade: "Cuiabá", especialidade: "Suspensão a ar e off-road", telefone: "(65) 99944-5678", whatsapp: "65999445678" },
+        { id: 15, nome: "Oficina Espírito Santo", estado: "ES", cidade: "Vitória", especialidade: "Motor e câmbio automático", telefone: "(27) 99823-1489", whatsapp: "27998231489" },
+        { id: 16, nome: "Mecânica Alagoas", estado: "AL", cidade: "Maceió", especialidade: "Arrefecimento e radiador", telefone: "(82) 98712-6655", whatsapp: "82987126655" },
+        { id: 17, nome: "Oficina Maranhão", estado: "MA", cidade: "São Luís", especialidade: "Freios e embreagem", telefone: "(98) 98877-4412", whatsapp: "98988774412" },
+        { id: 18, nome: "Mecânica Paraíba", estado: "PB", cidade: "João Pessoa", especialidade: "Injeção e escape", telefone: "(83) 99654-3321", whatsapp: "83996543321" },
+        { id: 19, nome: "Oficina Rio Grande do Norte", estado: "RN", cidade: "Natal", especialidade: "Sistema elétrico", telefone: "(84) 98765-1234", whatsapp: "84987651234" },
+        { id: 20, nome: "Mecânica Piauí", estado: "PI", cidade: "Teresina", especialidade: "Motor e reparos gerais", telefone: "(86) 99876-5577", whatsapp: "86998765577" },
+        { id: 21, nome: "Oficina Sergipe", estado: "SE", cidade: "Aracaju", especialidade: "Suspensão", telefone: "(79) 98433-7788", whatsapp: "79984337788" },
+        { id: 22, nome: "Mecânica Rondônia", estado: "RO", cidade: "Porto Velho", especialidade: "Revisão completa", telefone: "(69) 99221-3344", whatsapp: "69992213344" },
+        { id: 23, nome: "Oficina Acre", estado: "AC", cidade: "Rio Branco", especialidade: "Motor popular", telefone: "(68) 99844-6633", whatsapp: "68998446633" },
+        { id: 24, nome: "Mecânica Amapá", estado: "AP", cidade: "Macapá", especialidade: "Suspensão 4x4", telefone: "(96) 98776-1122", whatsapp: "96987761122" },
+        { id: 25, nome: "Oficina Tocantins", estado: "TO", cidade: "Palmas", especialidade: "Arrefecimento e motor", telefone: "(63) 99933-4455", whatsapp: "63999334455" },
+        { id: 26, nome: "Mecânica Roraima", estado: "RR", cidade: "Boa Vista", especialidade: "Elétrica geral", telefone: "(95) 98211-7733", whatsapp: "95982117733" },
+        { id: 27, nome: "Oficina Mato Grosso do Sul", estado: "MS", cidade: "Campo Grande", especialidade: "Câmbio manual e automático", telefone: "(67) 99966-5544", whatsapp: "67999665544" }
+    ];
+
+    // Variáveis globais de controle
+    let mecanicosFiltrados = [...mecanicosDatabase];
+    let oficinaNomeAtual = "Oficina Central Brasil";
+    let oficinaLocalAtual = "Rio de Janeiro - RJ";
+
+    // Referências DOM
+    const oficinaNomeInput = document.getElementById("oficinaNome");
+    const oficinaLocalInput = document.getElementById("oficinaLocal");
+    const buscarBtn = document.getElementById("simularBuscarBtn");
+    const aplicarFiltroBtn = document.getElementById("aplicarFiltroBtn");
+    const filtroEstadoSelect = document.getElementById("filtroEstado");
+    const filtroEspecialidadeInput = document.getElementById("filtroEspecialidade");
+    const listaContainer = document.getElementById("listaMecanicosContainer");
+    const contagemSpan = document.getElementById("contagemMecanicos");
+
+    // Função para renderizar cards de mecânicos de acordo com filtro ativo + dados globais
+    function renderizarMecanicos() {
+        let estadoFiltro = filtroEstadoSelect.value;
+        let especialidadeFiltro = filtroEspecialidadeInput.value.trim().toLowerCase();
+
+        let listaFiltrada = mecanicosDatabase.filter(mec => {
+            let matchEstado = true;
+            if (estadoFiltro !== "") {
+                matchEstado = mec.estado.toUpperCase() === estadoFiltro.toUpperCase();
+            }
+            let matchEspecialidade = true;
+            if (especialidadeFiltro !== "") {
+                matchEspecialidade = mec.especialidade.toLowerCase().includes(especialidadeFiltro);
+            }
+            return matchEstado && matchEspecialidade;
+        });
+
+        mecanicosFiltrados = listaFiltrada;
+        contagemSpan.innerText = `${mecanicosFiltrados.length} profissional(is)`;
+
+        if (mecanicosFiltrados.length === 0) {
+            listaContainer.innerHTML = `<div class="sem-resultados">⚠️ Nenhum mecânico encontrado para os filtros selecionados. Tente outros critérios.</div>`;
+            return;
+        }
+
+        // Montar HTML dos cards
+        let htmlCards = "";
+        for (let mec of mecanicosFiltrados) {
+            // Número whatsapp formatado para link (remover espaços, traços, apenas números)
+            let whatsClean = mec.whatsapp.replace(/\D/g, '');
+            let telefoneExib = mec.telefone;
+            // Criar ação de contato via WhatsApp simulando contato direto
+            htmlCards += `
+                <div class="mecanico-item">
+                    <div class="mecanico-info">
+                        <div class="mecanico-nome">
+                            🔧 ${escapeHtml(mec.nome)}
+                            <span class="badge-estado">${mec.estado} • ${mec.cidade}</span>
+                        </div>
+                        <div class="especialidade">⚙️ ${escapeHtml(mec.especialidade)}</div>
+                        <div class="contato">📞 ${telefoneExib} | 💬 WhatsApp disponível</div>
+                    </div>
+                    <button class="btn-contato" data-whats="${whatsClean}" data-nome-mec="${escapeHtml(mec.nome)}" data-oficina="${escapeHtml(oficinaNomeAtual)}">📲 Contatar mecânico</button>
+                </div>
+            `;
+        }
+
+        listaContainer.innerHTML = htmlCards;
+
+        // Adicionar eventos aos botões de contato (dinâmicos)
+        document.querySelectorAll('.btn-contato').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const whatsNum = btn.getAttribute('data-whats');
+                const nomeMec = btn.getAttribute('data-nome-mec');
+                const nomeOficinaAttr = btn.getAttribute('data-oficina') || oficinaNomeAtual;
+                if (!whatsNum) {
+                    alert("Número de contato não disponível no momento.");
+                    return;
+                }
+                // mensagem padrao para o mecânico
+                let mensagem = `Olá, ${nomeMec}! Sou da oficina "${nomeOficinaAttr}" (${oficinaLocalAtual}) e encontrei seu perfil no App Mecânicos BR. Tenho interesse em serviços mecânicos. Podemos conversar?`;
+                let msgEncoded = encodeURIComponent(mensagem);
+                let url = `https://wa.me/55${whatsNum}?text=${msgEncoded}`;
+                window.open(url, '_blank');
+            });
+        });
+    }
+
+    // função auxiliar escape HTML simples
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Ação de buscar: Atualiza os dados da oficina e também exibe mensagem de conexão + reseta filtros (opcional)
+    function acaoBuscarOficina() {
+        let nome = oficinaNomeInput.value.trim();
+        let local = oficinaLocalInput.value.trim();
+        if (nome === "") {
+            nome = "Oficina sem nome";
+        }
+        oficinaNomeAtual = nome;
+        oficinaLocalAtual = local === "" ? "Brasil" : local;
+
+        // Pequena notificação/toast-style
+        alert(`🚗 "${oficinaNomeAtual}" (${oficinaLocalAtual}) está conectado à rede de mecânicos do Brasil!\nExibindo todos os profissionais cadastrados. Use filtros para refinar.`);
+
+        // Resetar os filtros para mostrar todos novamente (padrão)
+        filtroEstadoSelect.value = "";
+        filtroEspecialidadeInput.value = "";
+        // rerenderizar com base nos filtros resetados
+        renderizarMecanicos();
+    }
+
+    // Ao clicar no botão filtrar (mantém a oficina atual e reaplica)
+    function aplicarFiltros() {
+        // Simplesmente renderiza novamente com os valores de filtro atuais
+        renderizarMecanicos();
+        // mensagem sutil
+        if (mecanicosFiltrados.length === 0) {
+            // não precisa alert, já aparece msg no container
+        } else {
+            // feedback opcional
+        }
+    }
+
+    // Inicialização: carregar lista completa, configurar eventos
+    function init() {
+        renderizarMecanicos();  // carrega todos os mecânicos iniciais
+
+        buscarBtn.addEventListener("click", acaoBuscarOficina);
+        aplicarFiltroBtn.addEventListener("click", aplicarFiltros);
+        // também permitir Enter nos campos de filtro especialidade (opcional)
+        filtroEspecialidadeInput.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") aplicarFiltros();
+        });
+        filtroEstadoSelect.addEventListener("change", aplicarFiltros);
+    }
+
+    init();
+</script>
+</body>
+</html<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Mecânicos Brasil - Conecte sua oficina + Comunidade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e2e8f0 0%, #cbd5e1 100%);
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .app-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .app-header {
+            background: #0b2b26;
+            padding: 1.4rem 1.8rem;
+            color: white;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .app-header h1 span {
+            background: #f4a261;
+            font-size: 1rem;
+            padding: 4px 12px;
+            border-radius: 50px;
+            color: #1e2f2b;
+        }
+
+        .sub {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 6px;
+        }
+
+        /* Tabs navegação */
+        .tabs {
+            display: flex;
+            background: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 14px 0;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #334155;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #e76f51;
+            border-bottom: 3px solid #e76f51;
+        }
+
+        .tab-pane {
+            display: none;
+            padding: 1.8rem;
+            animation: fade 0.2s ease;
+        }
+
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* cards e formulários */
+        .oficina-card, .comunidade-card {
+            background: #fef9e6;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #e76f51;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #2c5a5a;
+            font-size: 0.85rem;
+        }
+
+        input, select, textarea {
+            padding: 12px 14px;
+            border-radius: 60px;
+            border: 1px solid #cddce6;
+            background: white;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        textarea {
+            border-radius: 20px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: #e76f51;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn-secondary {
+            background: #2a9d8f;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #2a9d8f;
+            color: #2a9d8f;
+        }
+
+        .filtros-area {
+            background: #f8fafc;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .mecanicos-list, .comunidade-list {
+            margin-top: 1rem;
+        }
+
+        .cards-mecanicos, .grupos-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 460px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .mecanico-item, .grupo-item, .post-item {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 1px solid #e9edf2;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .mecanico-nome, .grupo-nome {
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge-estado {
+            background: #e2e8f0;
+            padding: 3px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+        }
+
+        .btn-contato, .btn-entrar-grupo {
+            background: #2a9d8f;
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: none;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        .grupo-meta {
+            font-size: 0.75rem;
+            color: #5f7e7e;
+            margin-top: 6px;
+        }
+
+        .post-mensagem {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 1rem;
+            margin-top: 8px;
+        }
+
+        .chat-mensagens {
+            background: #fef9e6;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .mensagem {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        .mensagem small {
+            color: #e76f51;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #f1f5f9;
+            text-align: center;
+            padding: 0.9rem;
+            font-size: 0.7rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 550px) {
+            .tab-btn span:first-child { display: none; }
+            .tab-btn { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="app-header">
+        <h1>🔧 MECÂNICOS BR <span>COMUNIDADE</span></h1>
+        <div class="sub">Conecte sua oficina + Fórum nacional de mecânicos</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-oficina">🏪 Oficinas & Mecânicos</button>
+        <button class="tab-btn" data-tab="tab-comunidade">💬 Comunidade / Grupos</button>
+    </div>
+
+    <!-- ABA 1: Oficinas e Mecânicos (original reforçado) -->
+    <div id="tab-oficina" class="tab-pane active-pane">
+        <div class="oficina-card">
+            <h3>🏢 Minha Oficina</h3>
+            <div class="input-group">
+                <label>📛 Nome da oficina</label>
+                <input type="text" id="oficinaNome" placeholder="Ex: Auto Mecânica Estrela" value="Oficina Central Brasil">
+            </div>
+            <div class="input-group">
+                <label>📍 Cidade/Estado</label>
+                <input type="text" id="oficinaLocal" placeholder="São Paulo - SP" value="Rio de Janeiro - RJ">
+            </div>
+            <button id="simularBuscarBtn" class="btn">🔍 Buscar Mecânicos parceiros</button>
+        </div>
+
+        <div class="filtros-area">
+            <h4>⚙️ Filtrar profissionais</h4>
+            <div class="filtro-row" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div class="input-group" style="flex:1">
+                    <label>Estado (sigla)</label>
+                    <select id="filtroEstado">
+                        <option value="">Todos</option>
+                        <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option>
+                        <option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option>
+                        <option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                        <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option>
+                        <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option>
+                        <option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                        <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                    </select>
+                </div>
+                <div class="input-group" style="flex:1">
+                    <label>Especialidade</label>
+                    <input type="text" id="filtroEspecialidade" placeholder="Ex: Injeção, Motor">
+                </div>
+                <button id="aplicarFiltroBtn" class="btn-secondary" style="width: auto; padding: 0 20px;">Filtrar</button>
+            </div>
+        </div>
+
+        <div class="mecanicos-list">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <h3>👨‍🔧 Mecânicos do Brasil</h3>
+                <span class="contagem" id="contagemMecanicos" style="background:#e2e8f0; padding:4px 12px; border-radius:30px;">0</span>
+            </div>
+            <div id="listaMecanicosContainer" class="cards-mecanicos">
+                <div class="sem-resultados">Carregando...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABA 2: COMUNIDADE - Grupos de discussão entre mecânicos -->
+    <div id="tab-comunidade" class="tab-pane">
+        <div class="comunidade-card">
+            <h3>🤝 Crie ou participe de comunidades</h3>
+            <div class="input-group">
+                <label>👥 Nome do novo grupo</label>
+                <input type="text" id="novoGrupoNome" placeholder="Ex: Mecânicos Injeção Eletrônica">
+            </div>
+            <div class="input-group">
+                <label>📝 Descrição / especialidade</label>
+                <textarea id="novoGrupoDesc" rows="2" placeholder="Foco em diagnósticos avançados, troca de ideias..."></textarea>
+            </div>
+            <button id="criarGrupoBtn" class="btn">➕ Criar Comunidade</button>
+            <small style="display: block; margin-top: 8px;">🌎 Grupos são abertos para todos os mecânicos cadastrados trocarem ideias sobre serviços</small>
+        </div>
+
+        <div class="filtros-area" style="margin-top: 5px;">
+            <h4>🔍 Buscar grupos por nome ou especialidade</h4>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="filtroGrupoInput" placeholder="Ex: Freios, Suspensão" style="flex:1">
+                <button id="filtrarGruposBtn" class="btn-secondary" style="width: auto;">Filtrar</button>
+            </div>
+        </div>
+
+        <div class="comunidade-list">
+            <h3>💬 Grupos ativos (mecânicos discutindo)</h3>
+            <div id="gruposContainer" class="grupos-list">
+                <!-- Grupos serão injetados aqui -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        📢 Rede nacional de mecânicos • Troque ideias, crie comunidades e fortaleça sua oficina
+    </footer>
+</div>
+
+<script>
+    // ======================== BASE DE MECÂNICOS (Brasil completo) ====================
+    const mecanicosDatabase = [
+        { id: 1, nome: "Carlos Mecânica Rápida", estado: "SP", cidade: "São Paulo", especialidade: "Motor e Injeção", telefone: "(11) 98765-4321", whatsapp: "11987654321" },
+        { id: 2, nome: "Oficina do Beto", estado: "RJ", cidade: "Rio de Janeiro", especialidade: "Suspensão e Freios", telefone: "(21) 99876-5432", whatsapp: "21998765432" },
+        { id: 3, nome: "Auto Elétrica Sul", estado: "RS", cidade: "Porto Alegre", especialidade: "Elétrica e Ar", telefone: "(51) 97654-3210", whatsapp: "51976543210" },
+        { id: 4, nome: "Mecânica Diesel Minas", estado: "MG", cidade: "BH", especialidade: "Motores Diesel", telefone: "(31) 98745-1236", whatsapp: "31987451236" },
+        { id: 5, nome: "Oficina Central Goiás", estado: "GO", cidade: "Goiânia", especialidade: "Câmbio", telefone: "(62) 98654-7788", whatsapp: "62986547788" },
+        { id: 6, nome: "Mecânica Baiana", estado: "BA", cidade: "Salvador", especialidade: "Suspensão", telefone: "(71) 98844-3322", whatsapp: "71988443322" },
+        { id: 7, nome: "Norte Mecânicas", estado: "AM", cidade: "Manaus", especialidade: "Motor geral", telefone: "(92) 98234-5678", whatsapp: "92982345678" },
+        { id: 8, nome: "Oficina do Paraná", estado: "PR", cidade: "Curitiba", especialidade: "Injeção", telefone: "(41) 99653-2111", whatsapp: "41996532111" },
+        { id: 9, nome: "Mecânica CE", estado: "CE", cidade: "Fortaleza", especialidade: "Freios ABS", telefone: "(85) 99877-6655", whatsapp: "85998776655" },
+        { id: 10, nome: "Nordestina Motor", estado: "PE", cidade: "Recife", especialidade: "Arrefecimento", telefone: "(81) 98744-1230", whatsapp: "81987441230" },
+        { id: 11, nome: "Auto DF", estado: "DF", cidade: "Brasília", especialidade: "Diagnóstico", telefone: "(61) 99988-7766", whatsapp: "61999887766" },
+        { id: 12, nome: "Mecânica Pará", estado: "PA", cidade: "Belém", especialidade: "Preventiva", telefone: "(91) 98432-1987", whatsapp: "91984321987" },
+        { id: 13, nome: "Oficina SC", estado: "SC", cidade: "Floripa", especialidade: "Elétrica", telefone: "(48) 99654-3210", whatsapp: "48996543210" },
+        { id: 14, nome: "Mecânica MT", estado: "MT", cidade: "Cuiabá", especialidade: "Off-road", telefone: "(65) 99944-5678", whatsapp: "65999445678" },
+        { id: 15, nome: "Oficina ES", estado: "ES", cidade: "Vitória", especialidade: "Câmbio automático", telefone: "(27) 99823-1489", whatsapp: "27998231489" }
+    ];
+
+    // ======================== SISTEMA DE COMUNIDADE (Grupos + mensagens) ====================
+    // Estrutura: grupos [{ id, nome, descricao, mensagens: [{ autor, texto, data }] }]
+    let grupos = [
+        { 
+            id: "g1", 
+            nome: "🔧 Injeção Eletrônica BR", 
+            descricao: "Discussões sobre diagnósticos, scanners e remap",
+            mensagens: [
+                { autor: "Carlos (SP)", texto: "Alguém tem dica para sensor de oxigênio defeituoso em Fox?", data: "10:20" },
+                { autor: "Beto (RJ)", texto: "Verifica aterramento e aquecimento do sensor.", data: "10:35" }
+            ]
+        },
+        { 
+            id: "g2", 
+            nome: "🚛 Suspensão e Freios Pesados", 
+            descricao: "Caminhões e utilitários, suspensão a ar, freio a disco",
+            mensagens: [
+                { autor: "Mecânica Diesel Minas", texto: "Problemas com compressor de ar em Scania?", data: "09:15" }
+            ]
+        },
+        { 
+            id: "g3", 
+            nome: "⚡ Elétrica Automotiva Avançada", 
+            descricao: "Central eletrônica, can bus, iluminação LED",
+            mensagens: [
+                { autor: "Auto Elétrica Sul", texto: "Dúvida: reset de airbag após acidente", data: "ontem" }
+            ]
+        }
+    ];
+
+    // Função para renderizar os grupos com filtro e área de chat interativa
+    function renderizarGrupos(termoFiltro = "") {
+        const gruposContainer = document.getElementById("gruposContainer");
+        let gruposFiltrados = grupos.filter(g => 
+            g.nome.toLowerCase().includes(termoFiltro) || 
+            g.descricao.toLowerCase().includes(termoFiltro)
+        );
+        if (gruposFiltrados.length === 0) {
+            gruposContainer.innerHTML = `<div class="sem-resultados">Nenhum grupo encontrado. Crie o primeiro! 🛠️</div>`;
+            return;
+        }
+
+        let html = "";
+        gruposFiltrados.forEach(grupo => {
+            html += `
+                <div class="grupo-item" data-grupo-id="${grupo.id}">
+                    <div class="grupo-nome">
+                        ${escapeHtml(grupo.nome)} 
+                        <span class="badge-estado">📢 ${grupo.mensagens.length} msgs</span>
+                    </div>
+                    <div class="grupo-meta">📝 ${escapeHtml(grupo.descricao.substring(0, 80))}</div>
+                    <div id="chat-${grupo.id}" class="chat-mensagens" style="margin-top: 12px; max-height: 180px;">
+                        ${renderMensagensGrupo(grupo)}
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <input type="text" id="msg-input-${grupo.id}" placeholder="Digite sua ideia, dica ou dúvida..." style="flex:1; border-radius: 60px; padding: 8px 14px;">
+                        <button class="btn-contato enviarMsgGrupo" data-id="${grupo.id}" style="background:#e76f51;">📨 Enviar</button>
+                    </div>
+                    <small style="display:block; margin-top: 6px;">🗣️ Participe com outros mecânicos do Brasil!</small>
+                </div>
+                <hr style="margin: 8px 0;">
+            `;
+        });
+        gruposContainer.innerHTML = html;
+
+        // Adicionar eventos de envio de mensagem a cada grupo
+        document.querySelectorAll('.enviarMsgGrupo').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const grupoId = btn.getAttribute('data-id');
+                const inputMsg = document.getElementById(`msg-input-${grupoId}`);
+                const texto = inputMsg.value.trim();
+                if (texto === "") return;
+                // autor simulando mecânico logado ou oficina atual (pegar nome oficina da aba)
+                const oficinaAtiva = document.getElementById("oficinaNome")?.value.trim() || "Mecânico Parceiro";
+                const novoAutor = `${oficinaAtiva.substring(0, 20)} (via app)`;
+                const grupoIndex = grupos.findIndex(g => g.id === grupoId);
+                if (grupoIndex !== -1) {
+                    grupos[grupoIndex].mensagens.push({
+                        autor: novoAutor,
+                        texto: texto,
+                        data: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})
+                    });
+                    inputMsg.value = "";
+                    // re-renderizar com mesmo filtro
+                    const filtroVal = document.getElementById("filtroGrupoInput")?.value || "";
+                    renderizarGrupos(filtroVal.toLowerCase());
+                }
+            });
+        });
+    }
+
+    function renderMensagensGrupo(grupo) {
+        if (!grupo.mensagens.length) return "<div style='color:#888; padding:8px;'>Nenhuma mensagem ainda. Seja o primeiro a comentar!</div>";
+        let html = "";
+        grupo.mensagens.slice(-8).forEach(msg => {
+            html += `<div class="mensagem"><small>${escapeHtml(msg.autor)}</small> • ${escapeHtml(msg.texto)} <span style="font-size:0.7rem; color:#98a2b3;">${msg.data}</span></div>`;
+        });
+        return html;
+    }
+
+    function criarGrupo(nome, descricao) {
+        if (!nome.trim()) {
+            alert("Digite um nome para a comunidade/grupo.");
+            return false;
+        }
+        const novoId = "g" + Date.now() + Math.floor(Math.random()*1000);
+        grupos.unshift({
+            id: novoId,
+            nome: nome.trim(),
+            descricao: descricao.trim() || "Discussão entre mecânicos profissionais",
+            mensagens: [{ autor: "Sistema", texto: `Comunidade "${nome}" criada! Troquem ideias sobre serviços.`, data: "agora" }]
+        });
+        renderizarGrupos(document.getElementById("filtroGrupoInput")?.value || "");
+        return true;
+    }
+
+    // ========== LÓGICA DOS MECÂNICOS (mesmo do anterior, adaptado) ==========
+    let oficinaNomeAtual = "Oficina Central Brasil";
+    let oficinaLocalAtual = "Rio de Janeiro - RJ";
+
+    function renderizarMecanicos() {
+        let estadoFiltro = document.getElementById("filtroEstado").value;
+        let especialidadeFiltro = document.getElementById("filtroEspecialidade").value.trim().toLowerCase();
+        let listaFiltrada = mecanicosDatabase.filter(mec => {
+            let matchEstado = (!estadoFiltro || mec.estado.toUpperCase() === estadoFiltro.toUpperCase());
+            let matchEsp = (!especialidadeFiltro || mec.especialidade.toLowerCase().includes(especialidadeFiltro));
+            return matchEstado && matchEsp;
+        });
+        document.getElementById("contagemMecanicos").innerText = `${listaFiltrada.length} profissional(is)`;
+        const container = document.getElementById("listaMecanicosContainer");
+        if (listaFiltrada.length === 0) {
+            container.innerHTML = `<div class="sem-resultados">⚠️ Nenhum mecânico encontrado.</div>`;
+            return;
+        }
+        let htmlCards = "";
+        listaFiltrada.forEach(mec => {
+            let whatsClean = mec.whatsapp.replace(/\D/g, '');
+            htmlCards += `
+                <div class="mecanico-item">
+                    <div style="flex:3">
+                        <div class="mecanico-nome">🔧 ${escapeHtml(mec.nome)} <span class="badge-estado">${mec.estado} • ${mec.cidade}</span></div>
+                        <div class="especialidade">⚙️ ${escapeHtml(mec.especialidade)}</div>
+                        <div class="contato">📞 ${mec.telefone}</div>
+                    </div>
+                    <button class="btn-contato" data-whats="${whatsClean}" data-nome-mec="${escapeHtml(mec.nome)}">📲 Contatar</button>
+                </div>
+            `;
+        });
+        container.innerHTML = htmlCards;
+        document.querySelectorAll('.btn-contato').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const whats = btn.getAttribute('data-whats');
+                const nomeMec = btn.getAttribute('data-nome-mec');
+                const msg = `Olá, ${nomeMec}! Sou da oficina "${oficinaNomeAtual}" (${oficinaLocalAtual}) e gostaria de serviços mecânicos. Podemos conversar?`;
+                window.open(`https://wa.me/55${whats}?text=${encodeURIComponent(msg)}`, '_blank');
+            });
+        });
+    }
+
+    function acaoBuscarOficina() {
+        oficinaNomeAtual = document.getElementById("oficinaNome").value.trim() || "Oficina Parceira";
+        oficinaLocalAtual = document.getElementById("oficinaLocal").value.trim() || "Brasil";
+        alert(`✅ "${oficinaNomeAtual}" conectado à rede de mecânicos do Brasil! Use filtros e acesse a comunidade.`);
+        document.getElementById("filtroEstado").value = "";
+        document.getElementById("filtroEspecialidade").value = "";
+        renderizarMecanicos();
+    }
+
+    function aplicarFiltrosMecanicos() {
+        renderizarMecanicos();
+    }
+
+    // Controle de abas
+    function initTabs() {
+        const tabs = document.querySelectorAll('.tab-btn');
+        const panes = document.querySelectorAll('.tab-pane');
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                tabs.forEach(b => b.classList.remove('active'));
+                panes.forEach(p => p.classList.remove('active-pane'));
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active-pane');
+                if (tabId === 'tab-comunidade') {
+                    const filtroVal = document.getElementById("filtroGrupoInput")?.value || "";
+                    renderizarGrupos(filtroVal.toLowerCase());
+                }
+            });
+        });
+    }
+
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        renderizarMecanicos();
+        initTabs();
+        document.getElementById("simularBuscarBtn").addEventListener("click", acaoBuscarOficina);
+        document.getElementById("aplicarFiltroBtn").addEventListener("click", aplicarFiltrosMecanicos);
+        document.getElementById("criarGrupoBtn").addEventListener("click", () => {
+            const nome = document.getElementById("novoGrupoNome").value;
+            const desc = document.getElementById("novoGrupoDesc").value;
+            if(criarGrupo(nome, desc)){
+                document.getElementById("novoGrupoNome").value = "";
+                document.getElementById("novoGrupoDesc").value = "";
+                document.getElementById("filtroGrupoInput").value = "";
+                renderizarGrupos("");
+                // opcional mudar aba para ver grupos
+            }
+        });
+        document.getElementById("filtrarGruposBtn").addEventListener("click", () => {
+            const termo = document.getElementById("filtroGrupoInput").value.toLowerCase();
+            renderizarGrupos(termo);
+        });
+        document.getElementById("filtroGrupoInput").addEventListener("keypress", (e) => {
+            if(e.key === "Enter") document.getElementById("filtrarGruposBtn").click();
+        });
+        // Inicializa grupos na primeira vez, se necessário
+        renderizarGrupos("");
+    });
+</script>
+</body>
+</html>
